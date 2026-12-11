@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: lectra-ai-backend
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements-prod.txt
+    startCommand: uvicorn backend:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: HF_TOKEN
+        sync: false          # you fill this in on the Render dashboard
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: OPENROUTER_API_KEY_2
+        sync: false
+      - key: OPENROUTER_API_KEY_3
+        sync: false
+      - key: OPENROUTER_MODEL
+        value: cohere/north-mini-code:free
+      - key: PYTHON_VERSION
+        value: "3.11.0"
