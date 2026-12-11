@@ -64,8 +64,8 @@ OPENROUTER_MODEL_3=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
 # Seed account for the local/mock Student auth layer (created on first backend
 # startup if no students exist yet). Not read by anything once at least one
 # student exists - safe to remove after your first login if you prefer.
-SEED_STUDENT_USERNAME=hanzala
-SEED_STUDENT_PASSWORD=12345678
+SEED_STUDENT_USERNAME=admin
+SEED_STUDENT_PASSWORD=changeme_on_first_login
 
 # GPU tunnel (see gpu_tunnel/README.md) - offloads the audio pipeline to a
 # Kaggle-hosted GPU worker instead of running it locally on CPU. Generated
@@ -76,5 +76,5 @@ SEED_STUDENT_PASSWORD=12345678
 # GPU_TUNNEL_URL is intentionally blank - fill it in after running the
 # notebook, from the URL its second-to-last cell prints, then restart the
 # backend. Missing/wrong -> pipeline just runs locally on CPU, same as today.
-GPU_TUNNEL_URL=https://house-smithsonian-clearance-tomatoes.trycloudflare.com
+GPU_TUNNEL_URL=
 GPU_TUNNEL_TOKEN=your_gpu_tunnel_token_here

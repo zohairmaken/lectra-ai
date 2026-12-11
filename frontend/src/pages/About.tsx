@@ -8,27 +8,27 @@ export function About() {
       name: "Hassan Raza",
       role: "AI & Backend Engineer",
       bio: "Focuses on building robust deep learning pipelines and scaling APIs for real-time audio inference. Drives the core architecture bringing AI to production.",
-      image: "https://ui-avatars.com/api/?name=Hassan+Raza&size=400&background=random",
-      github: "#",
-      linkedin: "#",
+      image: "https://ui-avatars.com/api/?name=Hassan+Raza&size=400&background=4f46e5&color=ffffff",
+      github: "https://github.com/Hanzala-12",
+      linkedin: "https://linkedin.com",
       expertise: ["Deep Learning", "Python", "API Architecture"]
     },
     {
       name: "M Hanzala Yaqoob",
       role: "Full-Stack Developer",
       bio: "Passionate about creating seamless user experiences and bridging complex AI systems with elegant, intuitive front-end interfaces that drive adoption.",
-      image: "https://ui-avatars.com/api/?name=M+Hanzala+Yaqoob&size=400&background=random",
-      github: "#",
-      linkedin: "#",
+      image: "https://ui-avatars.com/api/?name=M+Hanzala+Yaqoob&size=400&background=7c3aed&color=ffffff",
+      github: "https://github.com/Hanzala-12",
+      linkedin: "https://linkedin.com",
       expertise: ["React", "TypeScript", "System Integration"]
     },
     {
       name: "Muhammad Zohair Hassnain",
       role: "Speech & Audio Processing Specialist",
       bio: "Specializes in optimizing signal processing and diarization models to perform flawlessly in noisy environments, ensuring pristine audio quality.",
-      image: "https://ui-avatars.com/api/?name=Muhammad+Zohair+Hassnain&size=400&background=random",
-      github: "#",
-      linkedin: "#",
+      image: "https://ui-avatars.com/api/?name=Muhammad+Zohair&size=400&background=0891b2&color=ffffff",
+      github: "https://github.com/zohairmaken",
+      linkedin: "https://linkedin.com",
       expertise: ["Signal Processing", "Diarization", "Model Optimization"]
     }
   ];
@@ -145,10 +145,10 @@ export function About() {
                       </div>
 
                       <div className="flex items-center gap-3">
-                        <a href="javascript:void(0)" title="Profile coming soon" aria-label={`${member.name} GitHub profile (coming soon)`} className="p-2.5 bg-surface2 rounded-lg text-muted hover:text-primary transition-colors">
+                        <a href={member.github} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} GitHub`} className="p-2.5 bg-surface2 rounded-lg text-muted hover:text-primary transition-colors">
                           <Github className="w-4 h-4" />
                         </a>
-                        <a href="javascript:void(0)" title="Profile coming soon" aria-label={`${member.name} LinkedIn profile (coming soon)`} className="p-2.5 bg-surface2 rounded-lg text-muted hover:text-primary transition-colors">
+                        <a href={member.linkedin} target="_blank" rel="noopener noreferrer" aria-label={`${member.name} LinkedIn`} className="p-2.5 bg-surface2 rounded-lg text-muted hover:text-primary transition-colors">
                           <Linkedin className="w-4 h-4" />
                         </a>
                       </div>

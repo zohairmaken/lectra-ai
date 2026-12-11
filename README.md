@@ -111,6 +111,12 @@ pip install -r requirements.txt
 cp .env.example .env
 ```
 
+> **After cloning?** The `models/` directory is not committed. DeepFilterNet3, MetricGAN+, Whisper, and the sentence-transformer model all download automatically on first use. The only manual step is Piper TTS (audio recap voice):
+> ```bash
+> python -m piper.download_voices --download-dir models/piper en_US-lessac-medium
+> ```
+> See [models/README.md](models/README.md) for the full breakdown of what downloads where and how big each model is.
+
 ### Configure `.env`
 
 ```env
@@ -393,9 +399,11 @@ Items still genuinely open, from the project's own audit — not aspirational:
 
 ## Contributing
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the full guide. Quick version:
+
 ```bash
 # Fork → branch → code → test → PR
-git checkout -b feature/your-feature
+git checkout -b feat/your-feature
 
 # Before committing:
 black .
@@ -403,6 +411,8 @@ flake8 --max-line-length=127 --select=E9,F63,F7,F82
 # or simply:
 pre-commit run --all-files
 ```
+
+All 229 existing tests must continue to pass. New features need new tests.
 
 ---
 
@@ -439,6 +449,8 @@ MIT — see [LICENSE](LICENSE).
 <div align="center">
 
 **229 tests passing · audio pipeline and Study Assistant wired end to end · frontend fully connected**
+
+Built at NUCES CFD by [Muhammad Zohair Hassnain](https://github.com/zohairmaken), [M Hanzala Yaqoob](https://github.com/Hanzala-12), and Hassan Raza. Supervised by M. Umer Iqbal.
 
 See [AUDIT_REPORT.md](AUDIT_REPORT.md) for the evidence-cited breakdown of exactly what has been verified and what is honestly still open.
 
