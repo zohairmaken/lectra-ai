@@ -1,18 +1,14 @@
-"""Package initialization"""
+"""
+src package — Lectra AI core modules.
 
-from .pipeline import LectraAIPipeline
-from .media_loader import MediaLoader
-from .vad_processor import VADProcessor
-from .deepfilter_processor import DeepFilterProcessor
-from .diarization import SpeakerDiarization
-from .asr_processor import ASRProcessor
+Heavy ML imports (pipeline, media_loader, deepfilter, diarization, asr)
+are NOT imported here at package level because they require torch/soundfile/
+deepfilternet which are only available in the full runtime environment, not
+in the CI environment that runs the fast test suite.
+
+Import each module directly where you need it:
+    from src.pipeline import LectraAIPipeline
+    from src.media_loader import MediaLoader
+"""
 
 __version__ = "1.0.0"
-__all__ = [
-    "LectraAIPipeline",
-    "MediaLoader",
-    "VADProcessor",
-    "DeepFilterProcessor",
-    "SpeakerDiarization",
-    "ASRProcessor",
-]
