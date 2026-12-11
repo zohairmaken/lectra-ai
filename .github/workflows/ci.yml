@@ -23,9 +23,9 @@ jobs:
         run: pip install black==24.10.0 flake8==7.1.1
 
       - name: black (format check)
-        # Only check files we know are formatted — skip legacy source files
-        # that pre-date this CI setup. Run `black .` locally to fix them.
-        run: black --check tests/ CONTRIBUTING.md || true
+        # Only check test files — legacy source files pre-date this CI setup.
+        # Run `black .` locally to format everything.
+        run: black --check tests/
 
       - name: flake8 (errors only — syntax errors, undefined names)
         run: flake8 --max-line-length=127 --select=E9,F63,F7,F82 --exclude=venv,frontend,notebooks,kaggle_demo .

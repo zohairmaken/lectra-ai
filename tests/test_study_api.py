@@ -1133,7 +1133,9 @@ def test_generators_require_auth():
 # ----------------------------------------------------------------- LLM-not-configured path
 
 
-@pytest.mark.skip(reason="Tests LLM-not-configured error path; irrelevant with fake_llm fixture")
+@pytest.mark.skip(
+    reason="Tests LLM-not-configured error path; irrelevant with fake_llm fixture"
+)
 def test_llm_not_configured_returns_503(auth, monkeypatch):
     import study_api
 

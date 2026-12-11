@@ -24,12 +24,20 @@ import pytest
 # Without this, a local .env with GEMINI_API_KEY causes get_llm() to return a
 # real Gemini client instead of FakeLLM, breaking tests like test_llm_status_configured.
 _LLM_ENV_VARS = [
-    "GEMINI_API_KEY", "GEMINI_MODEL", "GEMINI_BASE_URL",
-    "OPENROUTER_API_KEY", "OPENROUTER_API_KEY_2", "OPENROUTER_API_KEY_3",
-    "OPENROUTER_MODEL", "OPENROUTER_MODEL_2", "OPENROUTER_MODEL_3",
+    "GEMINI_API_KEY",
+    "GEMINI_MODEL",
+    "GEMINI_BASE_URL",
+    "OPENROUTER_API_KEY",
+    "OPENROUTER_API_KEY_2",
+    "OPENROUTER_API_KEY_3",
+    "OPENROUTER_MODEL",
+    "OPENROUTER_MODEL_2",
+    "OPENROUTER_MODEL_3",
     "OPENROUTER_BASE_URL",
-    "HF_TOKEN", "HUGGING_FACE_HUB_TOKEN",
-    "GPU_TUNNEL_URL", "GPU_TUNNEL_TOKEN",
+    "HF_TOKEN",
+    "HUGGING_FACE_HUB_TOKEN",
+    "GPU_TUNNEL_URL",
+    "GPU_TUNNEL_TOKEN",
 ]
 for _var in _LLM_ENV_VARS:
     os.environ.pop(_var, None)
@@ -44,6 +52,7 @@ import quiz_repository
 import study_plan_repository
 import audio_file_repository
 import study_api
+
 # src modules — needed to patch both sides of the bridge so get_repository()
 # in backend.py sees the same isolated instance as the bridge module does.
 import src.lecture_repository as _src_lecture_repo
@@ -63,29 +72,35 @@ def isolated_repos(tmp_path, monkeypatch):
     _lec = lecture_repository.LectureRepository(data_dir=str(tmp_path / "lectures"))
     _stu = student_repository.StudentRepository(data_dir=str(tmp_path / "students"))
     _ses = session_store.SessionStore(path=str(tmp_path / "sessions.json"))
-    _lses = lecture_session_repository.LectureSessionRepository(data_dir=str(tmp_path / "lecture_sessions"))
+    _lses = lecture_session_repository.LectureSessionRepository(
+        data_dir=str(tmp_path / "lecture_sessions")
+    )
     _quiz = quiz_repository.QuizRepository(data_dir=str(tmp_path / "quizzes"))
-    _splan = study_plan_repository.StudyPlanRepository(data_dir=str(tmp_path / "study_plans"))
-    _audio = audio_file_repository.AudioFileRepository(data_dir=str(tmp_path / "audio_files"))
+    _splan = study_plan_repository.StudyPlanRepository(
+        data_dir=str(tmp_path / "study_plans")
+    )
+    _audio = audio_file_repository.AudioFileRepository(
+        data_dir=str(tmp_path / "audio_files")
+    )
 
     # Patch both the bridge module AND the src module so every code path
     # (backend.py imports from bridge, src modules import from each other)
     # sees the same isolated instance.
     for mod, attr, val in [
-        (lecture_repository,         "_default_repo",   _lec),
-        (_src_lecture_repo,          "_default_repo",   _lec),
-        (student_repository,         "_default_repo",   _stu),
-        (_src_student_repo,          "_default_repo",   _stu),
-        (session_store,              "_default_store",  _ses),
-        (_src_session_store,         "_default_store",  _ses),
-        (lecture_session_repository, "_default_repo",   _lses),
-        (_src_lsession_repo,         "_default_repo",   _lses),
-        (quiz_repository,            "_default_repo",   _quiz),
-        (_src_quiz_repo,             "_default_repo",   _quiz),
-        (study_plan_repository,      "_default_repo",   _splan),
-        (_src_studyplan_repo,        "_default_repo",   _splan),
-        (audio_file_repository,      "_default_repo",   _audio),
-        (_src_audiofile_repo,        "_default_repo",   _audio),
+        (lecture_repository, "_default_repo", _lec),
+        (_src_lecture_repo, "_default_repo", _lec),
+        (student_repository, "_default_repo", _stu),
+        (_src_student_repo, "_default_repo", _stu),
+        (session_store, "_default_store", _ses),
+        (_src_session_store, "_default_store", _ses),
+        (lecture_session_repository, "_default_repo", _lses),
+        (_src_lsession_repo, "_default_repo", _lses),
+        (quiz_repository, "_default_repo", _quiz),
+        (_src_quiz_repo, "_default_repo", _quiz),
+        (study_plan_repository, "_default_repo", _splan),
+        (_src_studyplan_repo, "_default_repo", _splan),
+        (audio_file_repository, "_default_repo", _audio),
+        (_src_audiofile_repo, "_default_repo", _audio),
     ]:
         monkeypatch.setattr(mod, attr, val)
     yield

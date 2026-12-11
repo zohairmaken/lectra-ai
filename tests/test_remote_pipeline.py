@@ -20,7 +20,6 @@ from unittest.mock import Mock, patch
 
 from remote_pipeline import RemoteGpuPipeline, build_pipeline_from_env, VIDEO_EXTENSIONS
 
-
 # ----------------------------------------------------------------- fixtures
 
 

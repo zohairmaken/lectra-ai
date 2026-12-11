@@ -423,7 +423,10 @@ def test_gemini_key_auto_detected_and_routed(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "sk-or-fallback")
     client = LLMClient()
     assert client.api_keys[0] == "AQ.test-gemini-key"
-    assert client.key_endpoints[0] == "https://generativelanguage.googleapis.com/v1beta/openai"
+    assert (
+        client.key_endpoints[0]
+        == "https://generativelanguage.googleapis.com/v1beta/openai"
+    )
     assert client.key_models[0] == "gemini-2.5-flash"
     assert client.key_endpoints[1] == "https://openrouter.ai/api/v1"
 
