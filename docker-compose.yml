@@ -11,16 +11,12 @@ services:
     volumes:
       - ./models:/app/models
       - ./outputs:/app/outputs
+      - ./data:/app/data
       - ./config.yaml:/app/config.yaml
+    env_file:
+      - .env
     environment:
-      # NOTE: ENV / MODEL_CACHE_DIR / ENABLE_GPU / REDIS_URL are not currently
-      # read by backend.py or src/ (see .env.example for the confirmed list of
-      # env vars that actually do something). Kept here as documented intent —
-      # wire them up for real before relying on them in a deployment.
       - ENV=production
-      - MODEL_CACHE_DIR=/app/models
-      - ENABLE_GPU=false
-      - REDIS_URL=redis://redis:6379
     depends_on:
       - redis
     restart: unless-stopped
