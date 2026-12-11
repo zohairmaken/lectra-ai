@@ -193,9 +193,9 @@ export function Layout() {
           </div>
 
           <div className="flex flex-col md:flex-row items-center justify-between pt-8 border-t border-border">
-            <p className="text-xs text-muted">© {new Date().getFullYear()} Lectra AI. Hassan Raza · M Hanzala Yaqoob · Muhammad Zohair Hassnain · NUCES CFD 2026</p>
+            <p className="text-xs text-muted">© {new Date().getFullYear()} Lectra AI. Built at NUCES CFD — Muhammad Zohair Hassnain · Hassan Raza · Muhammad Hanzala</p>
             <div className="flex items-center gap-4 mt-4 md:mt-0">
-              <a href="https://github.com/Hanzala-12/voice-cleaning-pipeline" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-primary transition-colors">
+              <a href="https://github.com/zohairmaken/lectra-ai" target="_blank" rel="noopener noreferrer" className="text-muted hover:text-primary transition-colors">
                 <Github className="w-4 h-4" />
               </a>
             </div>

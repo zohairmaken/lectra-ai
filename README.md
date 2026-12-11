@@ -450,7 +450,7 @@ MIT — see [LICENSE](LICENSE).
 
 **229 tests passing · audio pipeline and Study Assistant wired end to end · frontend fully connected**
 
-Built at NUCES CFD by [Muhammad Zohair Hassnain](https://github.com/zohairmaken), [M Hanzala Yaqoob](https://github.com/Hanzala-12), and Hassan Raza. Supervised by M. Umer Iqbal.
+Built at NUCES CFD by [Muhammad Zohair Hassnain](https://github.com/zohairmaken), Muhammad Hanzala, and Hassan Raza. Supervised by M. Umer Iqbal.
 
 See [AUDIT_REPORT.md](AUDIT_REPORT.md) for the evidence-cited breakdown of exactly what has been verified and what is honestly still open.
 

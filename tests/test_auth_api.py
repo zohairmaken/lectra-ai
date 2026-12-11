@@ -207,7 +207,7 @@ def test_signup_rejects_bad_usernames():
 
 
 def test_signup_accepts_reasonable_usernames():
-    for i, ok in enumerate(["Hanzala", "hanz_ala", "h.anzala2"]):
+    for i, ok in enumerate(["testuser", "test_user", "t.estuser2"]):
         assert (
             _signup(username=ok, password=f"Zebra#Lect{i}ure!").status_code == 200
         ), ok
@@ -231,7 +231,7 @@ def test_signup_rejects_weak_passwords():
 
 
 def test_signup_rejects_password_containing_username():
-    r = _signup(username="hanzala", password="Hanzala#2026")
+    r = _signup(username="testuser", password="Testuser#2026")
     assert r.status_code == 400
     assert "username" in r.json()["detail"].lower()
 

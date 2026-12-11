@@ -212,7 +212,7 @@ export function Signup() {
                       autoComplete="username"
                       maxLength={20}
                       className={inputClass(!!shown('username'))}
-                      placeholder="hanzala"
+                      placeholder="your_username"
                     />
                   </FieldShell>
                   <p className="-mt-3 text-xs text-muted/70 ml-1">

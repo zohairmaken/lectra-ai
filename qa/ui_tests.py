@@ -212,7 +212,7 @@ with sync_playwright() as p:
         "Name can only contain letters" in pg.inner_text("body"),
     )
     goto(pg, "/signup")
-    fill_signup(pg, username="hanzala", pw="Hanzala#2026", confirm="Hanzala#2026")
+    fill_signup(pg, username="testuser", pw="Testuser#2026", confirm="Testuser#2026")
     pg.click("button[type=submit]")
     pg.wait_for_timeout(400)
     rec(

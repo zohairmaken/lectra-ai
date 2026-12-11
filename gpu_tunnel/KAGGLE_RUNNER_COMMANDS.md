@@ -18,7 +18,7 @@ used successfully many times over.
 
 ## How
 
-1. Open `https://www.kaggle.com/code/muhammadhanzalat/lectra-ai-gpu-tunnel-worker/edit`.
+1. Open `https://www.kaggle.com/code/zohairmaken/lectra-ai-gpu-tunnel-worker/edit`.
 2. Make sure the session has GPU + Internet on (Notebook Settings, right
    sidebar) and the `GPU_TUNNEL_TOKEN` / `HF_TOKEN` secrets are attached
    (Add-ons → Secrets).
@@ -29,7 +29,7 @@ used successfully many times over.
 ### 1. GPU check + get the latest code
 
 ```python
-exec("import torch\nassert torch.cuda.is_available()\nprint('GPU OK:', torch.cuda.get_device_name(0))\nimport subprocess, os\nsubprocess.run(['bash','-c','cd /kaggle/working && rm -rf repo && git clone --depth 1 https://github.com/Hanzala-12/lectra-ai.git repo'])\nos.chdir('/kaggle/working/repo')\nprint('cwd now:', os.getcwd())")
+exec("import torch\nassert torch.cuda.is_available()\nprint('GPU OK:', torch.cuda.get_device_name(0))\nimport subprocess, os\nsubprocess.run(['bash','-c','cd /kaggle/working && rm -rf repo && git clone --depth 1 https://github.com/zohairmaken/lectra-ai.git repo'])\nos.chdir('/kaggle/working/repo')\nprint('cwd now:', os.getcwd())")
 ```
 
 Expect: `GPU OK: Tesla T4` (or similar) and `cwd now: /kaggle/working/repo`.
