@@ -30,7 +30,12 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from pydantic import BaseModel, field_validator
 import uvicorn
-import torch
+try:
+    import torch as _torch  # optional — only needed for GPU info in /api/health
+    _TORCH_AVAILABLE = True
+except ImportError:
+    _torch = None  # type: ignore
+    _TORCH_AVAILABLE = False
 from dotenv import load_dotenv
 
 # Load environment variables from .env file
@@ -211,7 +216,7 @@ def _configure_local_pipeline(pipe: LectraAIPipeline, config: ProcessingConfig):
             )
             from asr_processor import ASRProcessor  # type: ignore
 
-            gpu = torch.cuda.is_available()
+            gpu = _torch.cuda.is_available() if _TORCH_AVAILABLE else False
             pipe.asr = ASRProcessor(
                 model_size=config.whisper_model,
                 language=pipe.config["asr"].get("language"),
@@ -280,11 +285,11 @@ async def health_check():
         "version": "1.0.0",
         "timestamp": datetime.utcnow().isoformat(),
         "models_loaded": pipeline is not None,
-        "gpu_available": torch.cuda.is_available(),
+        "gpu_available": _torch.cuda.is_available() if _TORCH_AVAILABLE else False,
         "gpu_device": (
-            torch.cuda.get_device_name(0) if torch.cuda.is_available() else None
+            _torch.cuda.get_device_name(0) if (_TORCH_AVAILABLE and _torch.cuda.is_available()) else None
         ),
-        "cuda_version": torch.version.cuda if torch.cuda.is_available() else None,
+        "cuda_version": (_torch.version.cuda if _TORCH_AVAILABLE and _torch.cuda.is_available() else None),
         "gpu_tunnel": gpu_tunnel,
     }
 

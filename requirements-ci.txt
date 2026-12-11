@@ -11,6 +11,10 @@ uvicorn[standard]==0.32.1
 python-multipart==0.0.20
 httpx>=0.27.0            # FastAPI TestClient transport
 
+# backend.py top-level imports
+python-dotenv>=1.0.0
+pydub>=0.25.1
+
 # LLM client deps (test_llm_client.py mocks httpx directly — real httpx needed)
 requests==2.32.3
 
