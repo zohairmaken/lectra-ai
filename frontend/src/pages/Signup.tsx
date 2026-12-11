@@ -1,4 +1,4 @@
-import React, { useState, MouseEvent } from 'react';
+import React, { useState } from 'react';
 import {
   Lock, User, AtSign, Mail, ArrowRight, Sparkles, Loader2, AlertCircle,
   Eye, EyeOff, Check, X, ShieldCheck,
@@ -11,10 +11,12 @@ import {
 } from '../lib/validation';
 
 const INPUT_BASE =
-  'w-full bg-bg/50 border rounded-xl py-3 pl-12 text-text placeholder:text-muted/50 focus:ring-1 outline-none transition-all shadow-sm';
+  'w-full bg-surface border rounded-xl py-3 pl-11 text-text placeholder:text-muted/50 focus:ring-1 outline-none transition-all text-sm';
 const inputClass = (hasError: boolean, extraRight = 'pr-4') =>
   `${INPUT_BASE} ${extraRight} ${
-    hasError ? 'border-error focus:border-error focus:ring-error' : 'border-border focus:border-primary focus:ring-primary'
+    hasError
+      ? 'border-error focus:border-error focus:ring-error'
+      : 'border-border focus:border-primary focus:ring-primary'
   }`;
 
 const STRENGTH_COLORS = ['bg-border', 'bg-error', 'bg-amber-500', 'bg-lime-500', 'bg-emerald-500'];
@@ -31,19 +33,19 @@ function FieldShell({
   children: React.ReactNode;
 }) {
   return (
-    <div className="space-y-2">
-      <label className="text-sm font-medium text-muted ml-1">
-        {label} {optional && <span className="text-muted/60 font-normal">(optional)</span>}
+    <div className="space-y-1.5">
+      <label className="text-sm font-medium text-text">
+        {label}{optional && <span className="text-muted/60 font-normal ml-1">(optional)</span>}
       </label>
-      <div className="relative group">
-        <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-muted group-focus-within:text-primary transition-colors">
+      <div className="relative">
+        <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-muted">
           {icon}
         </div>
         {children}
       </div>
       {error && (
-        <p className="text-xs text-error ml-1 flex items-center gap-1" role="alert">
-          <AlertCircle className="w-3.5 h-3.5 shrink-0" /> {error}
+        <p className="text-xs text-error flex items-center gap-1" role="alert">
+          <AlertCircle className="w-3.5 h-3.5 shrink-0" />{error}
         </p>
       )}
     </div>
@@ -51,8 +53,6 @@ function FieldShell({
 }
 
 export function Signup() {
-  const [rotation, setRotation] = useState({ x: 0, y: 0 });
-  const [isHovered, setIsHovered] = useState(false);
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [username, setUsername] = useState('');
@@ -73,42 +73,16 @@ export function Signup() {
     confirm: validateConfirm(password, confirm),
   };
   const isValid = Object.values(errors).every((e) => e === null);
-  // Show a field's error once the user has left it (or tried to submit).
   const shown = (f: FieldName) => (touched[f] ? errors[f] : null);
   const touch = (f: FieldName) => setTouched((t) => ({ ...t, [f]: true }));
 
   const checks = passwordChecks(password, username);
   const strength = passwordStrength(password, username);
 
-  const handleMouseMove = (e: MouseEvent<HTMLDivElement>) => {
-    if (!e.currentTarget) return;
-    const rect = e.currentTarget.getBoundingClientRect();
-
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-
-    // Subtle tilt for a more natural feel. Reduced further to 3 to match the visual feel of the shorter Login box.
-    const rotateX = ((y - centerY) / centerY) * -3;
-    const rotateY = ((x - centerX) / centerX) * 3;
-
-    setRotation({ x: rotateX, y: rotateY });
-  };
-
-  const handleMouseLeave = () => {
-    setRotation({ x: 0, y: 0 });
-    setIsHovered(false);
-  };
-
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTouched({ name: true, email: true, username: true, password: true, confirm: true });
-    if (!isValid) {
-      setError('Please fix the highlighted fields.');
-      return;
-    }
+    if (!isValid) { setError('Please fix the highlighted fields.'); return; }
     setLoading(true);
     setError('');
     try {
@@ -121,15 +95,10 @@ export function Signup() {
     }
   };
 
-  const eyeButton = (visible: boolean, toggle: () => void, label: string) => (
-    <button
-      type="button"
-      onClick={toggle}
-      aria-label={label}
-      className="absolute inset-y-0 right-0 pr-4 flex items-center text-muted hover:text-primary transition-colors"
-      tabIndex={-1}
-    >
-      {visible ? <EyeOff className="w-5 h-5" /> : <Eye className="w-5 h-5" />}
+  const eyeBtn = (visible: boolean, toggle: () => void, label: string) => (
+    <button type="button" onClick={toggle} aria-label={label} tabIndex={-1}
+      className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-muted hover:text-primary transition-colors">
+      {visible ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
     </button>
   );
 
@@ -152,7 +121,7 @@ export function Signup() {
             Start learning smarter today
           </h1>
           <p className="text-white/80 text-base leading-relaxed max-w-sm">
-            Create a free account and upload your first lecture recording to get transcripts, notes, quizzes, and more.
+            Upload your first lecture and get transcripts, notes, quizzes, and more — free.
           </p>
         </div>
         <div className="relative z-10">
@@ -164,7 +133,7 @@ export function Signup() {
       </div>
 
       {/* Right panel — form */}
-      <div className="flex-1 flex flex-col justify-start overflow-y-auto px-6 py-10 sm:px-10 md:px-12 lg:px-16">
+      <div className="flex-1 overflow-y-auto flex flex-col px-6 py-10 sm:px-10 md:px-12 lg:px-16">
         {/* Mobile logo */}
         <div className="flex items-center gap-2 mb-8 md:hidden">
           <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
@@ -185,137 +154,79 @@ export function Signup() {
               </div>
             )}
 
-            <FieldShell label="Full Name" optional icon={<User className="w-5 h-5" />} error={shown('name')}>
-                    <input
-                      type="text"
-                      value={name}
-                      onChange={(e) => setName(e.target.value)}
-                      onBlur={() => touch('name')}
-                      autoComplete="name"
-                      maxLength={60}
-                      className={inputClass(!!shown('name'))}
-                      placeholder="John Doe"
-                    />
-                  </FieldShell>
+            <FieldShell label="Full Name" optional icon={<User className="w-4 h-4" />} error={shown('name')}>
+              <input type="text" value={name} onChange={(e) => setName(e.target.value)}
+                onBlur={() => touch('name')} autoComplete="name" maxLength={60}
+                className={inputClass(!!shown('name'))} placeholder="John Doe" />
+            </FieldShell>
 
-                  <FieldShell label="Email" optional icon={<Mail className="w-5 h-5" />} error={shown('email')}>
-                    <input
-                      type="email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      onBlur={() => touch('email')}
-                      autoComplete="email"
-                      maxLength={254}
-                      className={inputClass(!!shown('email'))}
-                      placeholder="john@nuces.edu.pk"
-                    />
-                  </FieldShell>
+            <FieldShell label="Email" optional icon={<Mail className="w-4 h-4" />} error={shown('email')}>
+              <input type="email" value={email} onChange={(e) => setEmail(e.target.value)}
+                onBlur={() => touch('email')} autoComplete="email" maxLength={254}
+                className={inputClass(!!shown('email'))} placeholder="john@nuces.edu.pk" />
+            </FieldShell>
 
-                  <FieldShell label="Username" icon={<AtSign className="w-5 h-5" />} error={shown('username')}>
-                    <input
-                      type="text"
-                      value={username}
-                      onChange={(e) => setUsername(e.target.value)}
-                      onBlur={() => touch('username')}
-                      autoComplete="username"
-                      maxLength={20}
-                      className={inputClass(!!shown('username'))}
-                      placeholder="your_username"
-                    />
-                  </FieldShell>
-                  <p className="-mt-3 text-xs text-muted/70 ml-1">
-                    3-20 characters, starts with a letter. Letters, numbers, _ and . only.
-                  </p>
+            <FieldShell label="Username" icon={<AtSign className="w-4 h-4" />} error={shown('username')}>
+              <input type="text" value={username} onChange={(e) => setUsername(e.target.value)}
+                onBlur={() => touch('username')} autoComplete="username" maxLength={20}
+                className={inputClass(!!shown('username'))} placeholder="your_username" />
+            </FieldShell>
+            <p className="-mt-2 text-xs text-muted/70">3–20 chars, starts with a letter. Letters, numbers, _ and . only.</p>
 
-                  <FieldShell label="Password" icon={<Lock className="w-5 h-5" />} error={shown('password')}>
-                    <input
-                      type={showPassword ? 'text' : 'password'}
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                      onBlur={() => touch('password')}
-                      autoComplete="new-password"
-                      maxLength={128}
-                      className={inputClass(!!shown('password'), 'pr-12')}
-                      placeholder="••••••••"
-                    />
-                    {eyeButton(showPassword, () => setShowPassword((v) => !v), showPassword ? 'Hide password' : 'Show password')}
-                  </FieldShell>
+            <FieldShell label="Password" icon={<Lock className="w-4 h-4" />} error={shown('password')}>
+              <input type={showPassword ? 'text' : 'password'} value={password}
+                onChange={(e) => setPassword(e.target.value)} onBlur={() => touch('password')}
+                autoComplete="new-password" maxLength={128}
+                className={inputClass(!!shown('password'), 'pr-11')} placeholder="••••••••" />
+              {eyeBtn(showPassword, () => setShowPassword((v) => !v), showPassword ? 'Hide' : 'Show')}
+            </FieldShell>
 
-                  {password && (
-                    <div className="-mt-2 space-y-3" aria-live="polite">
-                      <div className="flex items-center gap-3">
-                        <div className="flex flex-1 gap-1.5">
-                          {[1, 2, 3, 4].map((i) => (
-                            <div
-                              key={i}
-                              className={`h-1.5 flex-1 rounded-full transition-colors ${
-                                i <= strength.score ? STRENGTH_COLORS[strength.score] : 'bg-border'
-                              }`}
-                            />
-                          ))}
-                        </div>
-                        <span className="text-xs font-medium text-muted w-20 text-right">{strength.label}</span>
-                      </div>
-                      <ul className="grid grid-cols-1 gap-1">
-                        {checks.map((c) => (
-                          <li
-                            key={c.id}
-                            className={`flex items-center gap-2 text-xs transition-colors ${
-                              c.ok ? 'text-emerald-600' : 'text-muted'
-                            }`}
-                          >
-                            {c.ok ? <Check className="w-3.5 h-3.5 shrink-0" /> : <X className="w-3.5 h-3.5 shrink-0 opacity-50" />}
-                            {c.label}
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  )}
-
-                  <FieldShell label="Confirm Password" icon={<ShieldCheck className="w-5 h-5" />} error={shown('confirm')}>
-                    <input
-                      type={showConfirm ? 'text' : 'password'}
-                      value={confirm}
-                      onChange={(e) => setConfirm(e.target.value)}
-                      onBlur={() => touch('confirm')}
-                      autoComplete="new-password"
-                      maxLength={128}
-                      className={inputClass(!!shown('confirm'), 'pr-12')}
-                      placeholder="••••••••"
-                    />
-                    {eyeButton(showConfirm, () => setShowConfirm((v) => !v), showConfirm ? 'Hide confirmation' : 'Show confirmation')}
-                  </FieldShell>
-                  {confirm && !errors.confirm && (
-                    <p className="-mt-3 text-xs text-emerald-600 ml-1 flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5" /> Passwords match
-                    </p>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full mt-2 bg-primary hover:bg-primary-dark text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
-                  >
-                    {loading ? (
-                      <Loader2 className="w-4 h-4 animate-spin" />
-                    ) : (
-                      <>
-                        <span>Create account</span>
-                        <ArrowRight className="w-4 h-4" />
-                      </>
-                    )}
-                  </button>
-
-                  <p className="mt-6 text-center text-sm text-muted">
-                    Already have an account?{' '}
-                    <Link to="/login" className="font-semibold text-primary hover:text-primary-dark transition-colors">
-                      Sign in
-                    </Link>
-                  </p>
-                </form>
+            {password && (
+              <div className="-mt-2 space-y-2" aria-live="polite">
+                <div className="flex items-center gap-2">
+                  <div className="flex flex-1 gap-1">
+                    {[1, 2, 3, 4].map((i) => (
+                      <div key={i} className={`h-1 flex-1 rounded-full transition-colors ${i <= strength.score ? STRENGTH_COLORS[strength.score] : 'bg-border'}`} />
+                    ))}
+                  </div>
+                  <span className="text-xs text-muted">{strength.label}</span>
+                </div>
+                <ul className="space-y-1">
+                  {checks.map((c) => (
+                    <li key={c.id} className={`flex items-center gap-1.5 text-xs ${c.ok ? 'text-emerald-600' : 'text-muted'}`}>
+                      {c.ok ? <Check className="w-3 h-3 shrink-0" /> : <X className="w-3 h-3 shrink-0 opacity-40" />}
+                      {c.label}
+                    </li>
+                  ))}
+                </ul>
               </div>
-            </div>
-          </div>
+            )}
+
+            <FieldShell label="Confirm Password" icon={<ShieldCheck className="w-4 h-4" />} error={shown('confirm')}>
+              <input type={showConfirm ? 'text' : 'password'} value={confirm}
+                onChange={(e) => setConfirm(e.target.value)} onBlur={() => touch('confirm')}
+                autoComplete="new-password" maxLength={128}
+                className={inputClass(!!shown('confirm'), 'pr-11')} placeholder="••••••••" />
+              {eyeBtn(showConfirm, () => setShowConfirm((v) => !v), showConfirm ? 'Hide' : 'Show')}
+            </FieldShell>
+            {confirm && !errors.confirm && (
+              <p className="-mt-2 text-xs text-emerald-600 flex items-center gap-1">
+                <Check className="w-3 h-3" />Passwords match
+              </p>
+            )}
+
+            <button type="submit" disabled={loading}
+              className="w-full mt-2 bg-primary hover:bg-primary-dark text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors disabled:opacity-60">
+              {loading
+                ? <Loader2 className="w-4 h-4 animate-spin" />
+                : <><span>Create account</span><ArrowRight className="w-4 h-4" /></>}
+            </button>
+
+            <p className="text-center text-sm text-muted pt-2">
+              Already have an account?{' '}
+              <Link to="/login" className="font-semibold text-primary hover:text-primary-dark transition-colors">Sign in</Link>
+            </p>
+          </form>
         </div>
       </div>
     </div>
