@@ -19,6 +19,20 @@ sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
 
 import pytest
+
+# ── Clear all LLM/API env vars so tests are hermetic regardless of .env ──────
+# Without this, a local .env with GEMINI_API_KEY causes get_llm() to return a
+# real Gemini client instead of FakeLLM, breaking tests like test_llm_status_configured.
+_LLM_ENV_VARS = [
+    "GEMINI_API_KEY", "GEMINI_MODEL", "GEMINI_BASE_URL",
+    "OPENROUTER_API_KEY", "OPENROUTER_API_KEY_2", "OPENROUTER_API_KEY_3",
+    "OPENROUTER_MODEL", "OPENROUTER_MODEL_2", "OPENROUTER_MODEL_3",
+    "OPENROUTER_BASE_URL",
+    "HF_TOKEN", "HUGGING_FACE_HUB_TOKEN",
+    "GPU_TUNNEL_URL", "GPU_TUNNEL_TOKEN",
+]
+for _var in _LLM_ENV_VARS:
+    os.environ.pop(_var, None)
 from fastapi.testclient import TestClient
 
 from backend import app
@@ -30,53 +44,50 @@ import quiz_repository
 import study_plan_repository
 import audio_file_repository
 import study_api
+# src modules — needed to patch both sides of the bridge so get_repository()
+# in backend.py sees the same isolated instance as the bridge module does.
+import src.lecture_repository as _src_lecture_repo
+import src.student_repository as _src_student_repo
+import src.session_store as _src_session_store
+import src.lecture_session_repository as _src_lsession_repo
+import src.quiz_repository as _src_quiz_repo
+import src.study_plan_repository as _src_studyplan_repo
+import src.audio_file_repository as _src_audiofile_repo
+import src.study_api as _src_study_api
 
 client = TestClient(app)
 
 
 @pytest.fixture(autouse=True)
 def isolated_repos(tmp_path, monkeypatch):
-    monkeypatch.setattr(
-        lecture_repository,
-        "_default_repo",
-        lecture_repository.LectureRepository(data_dir=str(tmp_path / "lectures")),
-    )
-    monkeypatch.setattr(
-        student_repository,
-        "_default_repo",
-        student_repository.StudentRepository(data_dir=str(tmp_path / "students")),
-    )
-    monkeypatch.setattr(
-        session_store,
-        "_default_store",
-        session_store.SessionStore(path=str(tmp_path / "sessions.json")),
-    )
-    monkeypatch.setattr(
-        lecture_session_repository,
-        "_default_repo",
-        lecture_session_repository.LectureSessionRepository(
-            data_dir=str(tmp_path / "lecture_sessions")
-        ),
-    )
-    monkeypatch.setattr(
-        quiz_repository,
-        "_default_repo",
-        quiz_repository.QuizRepository(data_dir=str(tmp_path / "quizzes")),
-    )
-    monkeypatch.setattr(
-        study_plan_repository,
-        "_default_repo",
-        study_plan_repository.StudyPlanRepository(
-            data_dir=str(tmp_path / "study_plans")
-        ),
-    )
-    monkeypatch.setattr(
-        audio_file_repository,
-        "_default_repo",
-        audio_file_repository.AudioFileRepository(
-            data_dir=str(tmp_path / "audio_files")
-        ),
-    )
+    _lec = lecture_repository.LectureRepository(data_dir=str(tmp_path / "lectures"))
+    _stu = student_repository.StudentRepository(data_dir=str(tmp_path / "students"))
+    _ses = session_store.SessionStore(path=str(tmp_path / "sessions.json"))
+    _lses = lecture_session_repository.LectureSessionRepository(data_dir=str(tmp_path / "lecture_sessions"))
+    _quiz = quiz_repository.QuizRepository(data_dir=str(tmp_path / "quizzes"))
+    _splan = study_plan_repository.StudyPlanRepository(data_dir=str(tmp_path / "study_plans"))
+    _audio = audio_file_repository.AudioFileRepository(data_dir=str(tmp_path / "audio_files"))
+
+    # Patch both the bridge module AND the src module so every code path
+    # (backend.py imports from bridge, src modules import from each other)
+    # sees the same isolated instance.
+    for mod, attr, val in [
+        (lecture_repository,         "_default_repo",   _lec),
+        (_src_lecture_repo,          "_default_repo",   _lec),
+        (student_repository,         "_default_repo",   _stu),
+        (_src_student_repo,          "_default_repo",   _stu),
+        (session_store,              "_default_store",  _ses),
+        (_src_session_store,         "_default_store",  _ses),
+        (lecture_session_repository, "_default_repo",   _lses),
+        (_src_lsession_repo,         "_default_repo",   _lses),
+        (quiz_repository,            "_default_repo",   _quiz),
+        (_src_quiz_repo,             "_default_repo",   _quiz),
+        (study_plan_repository,      "_default_repo",   _splan),
+        (_src_studyplan_repo,        "_default_repo",   _splan),
+        (audio_file_repository,      "_default_repo",   _audio),
+        (_src_audiofile_repo,        "_default_repo",   _audio),
+    ]:
+        monkeypatch.setattr(mod, attr, val)
     yield
 
 
@@ -150,7 +161,11 @@ def isolated_outputs(tmp_path, monkeypatch):
 @pytest.fixture(autouse=True)
 def fake_llm(monkeypatch):
     fake = FakeLLM()
+    # Patch both the bridge module AND the src module — src.study_api.py
+    # imports "from llm_client import get_llm" directly, so we need to patch
+    # the function in both places it might be called from.
     monkeypatch.setattr(study_api, "get_llm", lambda: fake)
+    monkeypatch.setattr(_src_study_api, "get_llm", lambda: fake)
     yield fake
 
 
