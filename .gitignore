@@ -1,0 +1,110 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+ENV/
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+/lib/
+/lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Models
+models/
+!models/README.md
+*.pt
+*.pth
+*.onnx
+*.bin
+*.safetensors
+
+# Data
+uploads/
+outputs/
+cache/
+temp/
+data/lectures/
+data/students/
+data/sessions.json
+data/lecture_sessions/
+data/quizzes/
+data/study_plans/
+data/audio_files/
+fyp audio/
+*.wav
+*.mp3
+*.mp4
+*.avi
+*.mkv
+*.flac
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+*.cover
+.hypothesis/
+
+# Pip cache (D: drive only)
+.pip_cache/
+
+# Monitoring & Logs
+*.log
+logs/
+mlruns/
+prometheus_data/
+grafana_data/
+
+# Environment & Config
+.env
+.env.local
+.env.*.local
+
+# Docker
+redis_data/
+
+# Node.js (Frontend)
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+frontend/build/
+
+# MLOps
+experiments/
+checkpoints/
+artifacts/
+.dvc/
+dvc.lock*
+*-tunnel.txt
+cloudflare.txt
+fyp-api.txt
+
+# Sensitive pictures
+supervisor _pic/
+frontend/public/supervisor.jpg

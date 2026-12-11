@@ -1,0 +1,80 @@
+# Environment Configuration
+ENV=development
+DEBUG=True
+
+# API Configuration
+API_HOST=0.0.0.0
+API_PORT=8000
+API_KEY=your-secret-api-key-change-in-production
+
+# Model Configuration
+MODEL_CACHE_DIR=./models
+DEFAULT_WHISPER_MODEL=base
+MAX_FILE_SIZE_MB=500
+ENABLE_GPU=True
+
+# Processing
+MAX_WORKERS=4
+ENABLE_DIARIZATION=True
+
+# Cache (Redis)
+REDIS_URL=redis://localhost:6379/0
+ENABLE_CACHING=False
+
+# Monitoring
+ENABLE_METRICS=True
+LOG_LEVEL=INFO
+
+# HuggingFace Token (for diarization)
+HF_TOKEN=your_huggingface_token_here
+HUGGING_FACE_HUB_TOKEN=your_huggingface_token_here
+OPENROUTER_API_KEY=your_openrouter_api_key_here
+# Fallback keys - llm_client.py rotates to the next one automatically on a
+# per-key-exhausted error (402 payment required, or a 429 that persists after
+# the existing retry-with-backoff gives up on this key) instead of failing
+# the whole request.
+OPENROUTER_API_KEY_2=your_openrouter_api_key_2_here
+OPENROUTER_API_KEY_3=your_openrouter_api_key_3_here
+# All 3 keys above are validated (see chat with backend) but have no paid
+# credits, so the previous default model (openai/gpt-4o-mini, paid) 402'd on
+# every key even with rotation. Pinned to a free-tier model that's confirmed
+# working (JSON-mode included) with these keys. Swap back to a paid model
+# once any of the 3 accounts has credits.
+# 2026-09-08: minimax/minimax-m3:free was discontinued by OpenRouter (404 on
+# every request - confirmed via GET /api/v1/models, the :free variant is
+# simply gone from their catalog now, only the paid minimax/minimax-m3
+# remains). Free-tier models rotate on OpenRouter without notice.
+#
+# Same day, separately: the replacement model (nemotron-3-super-120b) hit a
+# live "200 OK but empty choices" hiccup once - real, but a different kind
+# of failure (llm_client.py now retries/rotates on that instead of crashing,
+# see src/llm_client.py). Since a model-level problem used to take out every
+# fallback key at once (all 3 keys shared ONE model), each key below now
+# gets its OWN model, spread across two different providers (Nvidia,
+# Cohere) - a problem with one model/provider doesn't take out the others.
+# Each was verified with a real request (including
+# response_format:{"type":"json_object"}) before being pinned here. If one
+# stops working later, check https://openrouter.ai/api/v1/models for
+# current `:free`-suffixed entries and re-verify the same way before
+# swapping in a replacement blind - don't guess.
+OPENROUTER_MODEL=nvidia/nemotron-3-super-120b-a12b:free
+OPENROUTER_MODEL_2=cohere/north-mini-code:free
+OPENROUTER_MODEL_3=nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+
+# Seed account for the local/mock Student auth layer (created on first backend
+# startup if no students exist yet). Not read by anything once at least one
+# student exists - safe to remove after your first login if you prefer.
+SEED_STUDENT_USERNAME=hanzala
+SEED_STUDENT_PASSWORD=12345678
+
+# GPU tunnel (see gpu_tunnel/README.md) - offloads the audio pipeline to a
+# Kaggle-hosted GPU worker instead of running it locally on CPU. Generated
+# GPU_TUNNEL_TOKEN below and already added it as a Kaggle Secret on the
+# lectra-ai-gpu-tunnel-worker notebook - paste the same value into HF_TOKEN's
+# Kaggle Secret too (copy it from this file's HF_TOKEN line above) so
+# diarization works on the worker side.
+# GPU_TUNNEL_URL is intentionally blank - fill it in after running the
+# notebook, from the URL its second-to-last cell prints, then restart the
+# backend. Missing/wrong -> pipeline just runs locally on CPU, same as today.
+GPU_TUNNEL_URL=https://house-smithsonian-clearance-tomatoes.trycloudflare.com
+GPU_TUNNEL_TOKEN=your_gpu_tunnel_token_here

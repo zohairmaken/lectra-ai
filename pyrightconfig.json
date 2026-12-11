@@ -1,0 +1,23 @@
+{
+  "include": [
+    "."
+  ],
+  "exclude": [
+    "**/venv",
+    "**/.git",
+    "**/__pycache__",
+    "**/htmlcov",
+    "**/node_modules"
+  ],
+  "extraPaths": [
+    ".",
+    "src",
+    "tests",
+    "kaggle_demo/src"
+  ],
+  "venvPath": ".",
+  "venv": "venv",
+  "typeCheckingMode": "off",
+  "reportMissingImports": "none",
+  "reportMissingModuleSource": "none"
+}
