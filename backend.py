@@ -20,9 +20,11 @@ _SRC_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "src")
 if _SRC_DIR not in sys.path:
     sys.path.insert(0, _SRC_DIR)
 
-# ── Step 3: Apply ALL torchaudio / Windows DLL shims NOW, before any third-party
-#    import that might transitively load torchaudio (pyannote, speechbrain, df)
-import _torch_compat  # noqa: F401  (src/_torch_compat.py)  # type: ignore
+# ── Step 3: Apply torchaudio / Windows DLL shims if torch is available ────────
+try:
+    import _torch_compat  # noqa: F401  (src/_torch_compat.py)  # type: ignore
+except (ImportError, Exception):
+    pass  # torch not installed (e.g. CI environment) — shim not needed
 
 # ── Step 4: Now safe to import everything else ─────────────────────────────────
 from fastapi import FastAPI, File, Form, UploadFile, HTTPException, Request, Depends
@@ -55,7 +57,12 @@ try:
 except ImportError:
     METRICS_AVAILABLE = False
 
-from pipeline import LectraAIPipeline  # type: ignore
+try:
+    from pipeline import LectraAIPipeline  # type: ignore
+    _PIPELINE_AVAILABLE = True
+except ImportError:
+    LectraAIPipeline = None  # type: ignore
+    _PIPELINE_AVAILABLE = False
 
 # Setup structured logging
 logging.basicConfig(
