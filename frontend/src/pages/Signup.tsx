@@ -134,50 +134,58 @@ export function Signup() {
   );
 
   return (
-    <div className="min-h-screen bg-bg flex items-center justify-center relative overflow-hidden font-sans perspective-1000 py-12">
-      {/* Animated 3D Background Elements */}
-      <div className="absolute inset-0 z-0">
-        <div className="absolute top-[20%] right-[20%] w-96 h-96 bg-primary/20 rounded-full mix-blend-screen filter blur-[100px] animate-pulse" />
-        <div className="absolute bottom-[20%] left-[20%] w-[500px] h-[500px] bg-accent/20 rounded-full mix-blend-screen filter blur-[120px] animate-pulse" style={{ animationDelay: '2s' }} />
-        <div className="absolute top-[40%] left-[40%] w-72 h-72 bg-blue-500/20 rounded-full mix-blend-screen filter blur-[80px] animate-pulse" style={{ animationDelay: '4s' }} />
+    <div className="min-h-screen bg-bg flex flex-col md:flex-row">
+      {/* Left branding panel — desktop only */}
+      <div className="hidden md:flex md:w-2/5 bg-gradient-to-br from-primary to-primary-dark flex-col justify-between p-12 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10">
+          <div className="absolute top-[-10%] right-[-10%] w-96 h-96 rounded-full bg-white" />
+          <div className="absolute bottom-[-5%] left-[-5%] w-72 h-72 rounded-full bg-white" />
+        </div>
+        <div className="relative z-10">
+          <div className="flex items-center gap-3 mb-16">
+            <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
+              <ShieldCheck className="w-5 h-5 text-white" />
+            </div>
+            <span className="text-white font-serif font-semibold text-xl">Lectra AI</span>
+          </div>
+          <h1 className="text-3xl lg:text-4xl font-bold text-white leading-tight mb-6">
+            Start learning smarter today
+          </h1>
+          <p className="text-white/80 text-base leading-relaxed max-w-sm">
+            Create a free account and upload your first lecture recording to get transcripts, notes, quizzes, and more.
+          </p>
+        </div>
+        <div className="relative z-10">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/15">
+            <Sparkles className="w-4 h-4 text-white" />
+            <span className="text-white text-sm font-medium">Free · No card required · NUCES CFD</span>
+          </div>
+        </div>
       </div>
 
-      <div className="w-full max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center z-10">
-        {/* Left Side: 3D Interactive Card */}
-        <div className="flex justify-center perspective-1000 order-2 md:order-1">
-          <div
-            onMouseMove={handleMouseMove}
-            onMouseEnter={() => setIsHovered(true)}
-            onMouseLeave={handleMouseLeave}
-            className="w-full max-w-md relative transition-transform duration-200 ease-out preserve-3d"
-            style={{
-              transform: isHovered
-                ? `rotateX(${rotation.x}deg) rotateY(${rotation.y}deg) translateZ(30px)`
-                : 'rotateX(0deg) rotateY(0deg) translateZ(0px)',
-              transformStyle: 'preserve-3d'
-            }}
-          >
-            {/* Glossy Card */}
-            <div className="bg-surface/60 backdrop-blur-xl border border-white/10 p-10 rounded-3xl shadow-xl relative overflow-hidden">
+      {/* Right panel — form */}
+      <div className="flex-1 flex flex-col justify-start overflow-y-auto px-6 py-10 sm:px-10 md:px-12 lg:px-16">
+        {/* Mobile logo */}
+        <div className="flex items-center gap-2 mb-8 md:hidden">
+          <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
+            <ShieldCheck className="w-4 h-4 text-white" />
+          </div>
+          <span className="font-serif font-semibold text-lg text-text">Lectra AI</span>
+        </div>
 
-              {/* Inner Glow */}
-              <div className="absolute inset-0 bg-gradient-to-bl from-white/10 to-transparent opacity-50 pointer-events-none" />
+        <div className="w-full max-w-sm mx-auto md:mx-0">
+          <h2 className="text-2xl sm:text-3xl font-bold text-text mb-1">Create account</h2>
+          <p className="text-muted text-sm mb-8">Join Lectra AI and transform how you learn</p>
 
-              <div className="relative z-10" style={{ transform: 'translateZ(40px)' }}>
-                <div className="mb-8 text-center">
-                  <h2 className="text-3xl font-bold tracking-tight mb-2">Create Account</h2>
-                  <p className="text-muted text-sm">Join Lectra-AI and transform how you learn</p>
-                </div>
+          <form className="space-y-4" onSubmit={handleSubmit} noValidate>
+            {error && (
+              <div className="flex items-start gap-2 rounded-xl border border-error/30 bg-error-light px-4 py-3 text-sm text-error" role="alert">
+                <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                <span>{error}</span>
+              </div>
+            )}
 
-                <form className="space-y-5" onSubmit={handleSubmit} noValidate>
-                  {error && (
-                    <div className="flex items-start gap-2 rounded-xl border border-error/30 bg-error-light px-4 py-3 text-sm text-error" role="alert">
-                      <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
-                      <span>{error}</span>
-                    </div>
-                  )}
-
-                  <FieldShell label="Full Name" optional icon={<User className="w-5 h-5" />} error={shown('name')}>
+            <FieldShell label="Full Name" optional icon={<User className="w-5 h-5" />} error={shown('name')}>
                     <input
                       type="text"
                       value={name}
@@ -286,57 +294,30 @@ export function Signup() {
                   <button
                     type="submit"
                     disabled={loading}
-                    className="w-full mt-8 bg-accent hover:bg-accent2 text-white font-bold py-4 rounded-xl flex items-center justify-center gap-2 transition-all duration-300 shadow-md hover:shadow-lg group overflow-hidden relative disabled:opacity-60"
+                    className="w-full mt-2 bg-primary hover:bg-primary-dark text-white font-semibold py-3 rounded-xl flex items-center justify-center gap-2 transition-colors disabled:opacity-60"
                   >
-                    <div className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
                     {loading ? (
-                      <Loader2 className="w-5 h-5 animate-spin" />
+                      <Loader2 className="w-4 h-4 animate-spin" />
                     ) : (
                       <>
-                        <span>Sign Up</span>
-                        <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                        <span>Create account</span>
+                        <ArrowRight className="w-4 h-4" />
                       </>
                     )}
                   </button>
 
-                  <div className="mt-8 text-center text-sm text-muted">
+                  <p className="mt-6 text-center text-sm text-muted">
                     Already have an account?{' '}
-                    <Link to="/login" className="font-bold text-primary hover:text-primary-dark transition-colors">
+                    <Link to="/login" className="font-semibold text-primary hover:text-primary-dark transition-colors">
                       Sign in
                     </Link>
-                  </div>
+                  </p>
                 </form>
               </div>
             </div>
           </div>
         </div>
-
-        {/* Right Side: Marketing text */}
-        <div className="hidden md:flex flex-col gap-6 animate-in slide-in-from-right-8 fade-in duration-1000 order-1 md:order-2">
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-surface border border-white/10 w-fit backdrop-blur-md shadow-sm">
-            <Sparkles className="w-4 h-4 text-primary" />
-            <span className="text-sm font-medium tracking-wide">Start Your Journey</span>
-          </div>
-          <h1 className="text-5xl lg:text-7xl font-bold tracking-tight leading-tight drop-shadow-2xl">
-            Never miss <br />
-            a detail <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary to-accent">
-              again.
-            </span>
-          </h1>
-          <p className="text-lg text-muted max-w-md leading-relaxed">
-            Create your free account today and get full access to AI transcription, smart quizzes, and noise-free audio perfectly tailored to your lectures.
-          </p>
-        </div>
       </div>
-
-      <style>{`
-        .perspective-1000 { perspective: 1000px; }
-        .preserve-3d { transform-style: preserve-3d; }
-        @keyframes shimmer {
-          100% { transform: translateX(100%); }
-        }
-      `}</style>
     </div>
   );
 }

@@ -24,9 +24,8 @@ import { Lecture } from './pages/Lecture';
 import { NotFound } from './pages/NotFound';
 import { getToken } from './lib/api';
 
-// The only public routes are /login and /signup. Everything else (marketing
-// pages included) needs a session token; AppLayout then verifies it against
-// the server and bounces back to /login if it has expired.
+// Public marketing routes — visible to everyone, no auth needed.
+// The app routes (/app/*) require a signed-in session.
 function RequireAuth() {
   const location = useLocation();
   if (!getToken()) return <Navigate to="/login" replace state={{ from: location.pathname }} />;
@@ -57,56 +56,53 @@ function AnimatedRoutes() {
         className="w-full min-h-screen"
       >
         <Routes location={location}>
-          {/* Public: sign-in screens only */}
+          {/* Public: sign-in screens — redirect to dashboard if already logged in */}
           <Route element={<GuestOnly />}>
             <Route path="/login" element={<Login />} />
             <Route path="/signup" element={<Signup />} />
           </Route>
 
-          {/* Everything else requires a signed-in student */}
+          {/* Public marketing pages — no auth needed, everyone can see these */}
+          <Route path="/" element={<Layout />}>
+            <Route index element={<Home />} />
+            <Route path="features" element={<Features />} />
+            <Route path="docs" element={<Docs />} />
+            <Route path="about" element={<About />} />
+            <Route path="use-cases" element={
+              <div className="max-w-4xl mx-auto px-8 py-24">
+                <h1 className="font-serif text-4xl font-semibold mb-6">Use Cases</h1>
+                <p className="text-muted leading-relaxed mb-6">
+                  Lectra AI is tailored for STEM lectures, computer science theory sessions, language seminars, and recorded medical courses.
+                </p>
+              </div>
+            } />
+            <Route path="privacy" element={
+              <div className="max-w-4xl mx-auto px-8 py-24">
+                <h1 className="font-serif text-4xl font-semibold mb-6">Privacy Policy</h1>
+                <p className="text-muted leading-relaxed mb-4">
+                  At Lectra AI, we respect your academic data. Audio recordings are processed securely on dedicated instances and are never sold or shared with third-party advertisers.
+                </p>
+                <p className="text-muted leading-relaxed">
+                  Transcripts and student progress metrics belong strictly to your account workspace.
+                </p>
+              </div>
+            } />
+            <Route path="terms" element={
+              <div className="max-w-4xl mx-auto px-8 py-24">
+                <h1 className="font-serif text-4xl font-semibold mb-6">Terms of Service</h1>
+                <p className="text-muted leading-relaxed mb-4">
+                  Lectra AI is provided free for university students and academic institutions during the active beta period.
+                </p>
+                <p className="text-muted leading-relaxed">
+                  Users are responsible for ensuring they have permission to record and upload lecture materials from their respective universities.
+                </p>
+              </div>
+            } />
+            <Route path="*" element={<NotFound />} />
+          </Route>
+
+          {/* App routes — require auth */}
           <Route element={<RequireAuth />}>
-            <Route path="/" element={<Layout />}>
-              <Route index element={<Home />} />
-
-              <Route path="features" element={<Features />} />
-              <Route path="docs" element={<Docs />} />
-              <Route path="about" element={<About />} />
-
-              {/* Info pages */}
-              <Route path="use-cases" element={
-                <div className="max-w-4xl mx-auto px-8 py-24">
-                  <h1 className="font-serif text-4xl font-semibold mb-6">Use Cases</h1>
-                  <p className="text-muted leading-relaxed mb-6">
-                    Lectra AI is tailored for STEM lectures, computer science theory sessions, language seminars, and recorded medical courses.
-                  </p>
-                </div>
-              } />
-              <Route path="privacy" element={
-                <div className="max-w-4xl mx-auto px-8 py-24">
-                  <h1 className="font-serif text-4xl font-semibold mb-6">Privacy Policy</h1>
-                  <p className="text-muted leading-relaxed mb-4">
-                    At Lectra AI, we respect your academic data. Audio recordings are processed securely on dedicated instances and are never sold or shared with third-party advertisers.
-                  </p>
-                  <p className="text-muted leading-relaxed">
-                    Transcripts and student progress metrics belong strictly to your account workspace.
-                  </p>
-                </div>
-              } />
-              <Route path="terms" element={
-                <div className="max-w-4xl mx-auto px-8 py-24">
-                  <h1 className="font-serif text-4xl font-semibold mb-6">Terms of Service</h1>
-                  <p className="text-muted leading-relaxed mb-4">
-                    Lectra AI is provided free for university students and academic institutions during the active beta period.
-                  </p>
-                  <p className="text-muted leading-relaxed">
-                    Users are responsible for ensuring they have permission to record and upload lecture materials from their respective universities.
-                  </p>
-                </div>
-              } />
-
-              <Route path="*" element={<NotFound />} />
-            </Route>
-
             <Route path="/app" element={<AppLayout />}>
               <Route index element={<Dashboard />} />
               <Route path="dashboard" element={<Dashboard />} />

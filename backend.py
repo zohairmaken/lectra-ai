@@ -101,20 +101,15 @@ def _seed_demo_student():
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     """Lifespan context manager for startup/shutdown events"""
-    # Startup
     _seed_demo_student()
 
-    logger.info("Server startup: pre-warming pipeline (loading models into memory)...")
-    try:
-        config = ProcessingConfig()
-        initialize_pipeline(config)
-        logger.info("Pipeline pre-warmed successfully — ready to process requests")
-    except Exception as e:
-        logger.error(f"Pipeline pre-warm failed: {e} — will retry on first request")
+    # Do NOT pre-warm the pipeline on startup — the full ML stack (DeepFilterNet3,
+    # MetricGAN+, Pyannote, faster-whisper) requires 2-4 GB RAM which exceeds free
+    # hosting limits. Models load lazily on the first /api/process-lecture request.
+    logger.info("Server startup complete — pipeline loads on first request")
 
     yield
 
-    # Shutdown (if needed)
     logger.info("Server shutdown")
 
 
